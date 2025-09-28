@@ -1,0 +1,145 @@
+{% extends 'website/base.html' %}
+{% load static %}
+
+{% block title %}Shopping Cart | BOOKNEST{% endblock %}
+
+{% block extra_style %}
+<style>
+    /* Custom styles for the cart page to match the book-nest aesthetic */
+    .cart-container {
+        max-width: 1200px;
+        margin: auto;
+    }
+    .cart-item-card {
+        border-radius: 15px;
+        border: 1px solid #f2efeb;
+        background-color: #fffdf6; /* Light, warm background */
+    }
+    .cart-img {
+        height: 150px;
+        width: 100%;
+        object-fit: cover;
+        border-radius: 15px 0 0 15px;
+    }
+    .cart-summary-card {
+        background-color: #fcf8f1; /* Slightly darker than item card for contrast */
+        border-radius: 15px;
+        border: none;
+    }
+    .checkout-btn {
+        background-color: #d9b382; /* Primary button color */
+        color: #5b4636;
+        font-weight: bold;
+        transition: background-color 0.3s, box-shadow 0.3s;
+    }
+    .checkout-btn:hover {
+        background-color: #c19b6a;
+        color: #3f2f22;
+        box-shadow: 0 0 10px rgba(193, 155, 106, 0.5);
+    }
+    .item-title {
+        color: #5b4636;
+    }
+    .item-price {
+        color: #7d5a3c;
+    }
+    .item-subtotal {
+        color: #7d5a3c;
+        font-size: 1.15rem;
+    }
+    .total-text {
+        color: #5b4636;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5 cart-container">
+    <h1 class="mb-5 text-center" style="color: #5b4636; font-family: 'Times New Roman', Times, serif;">Your Shopping Cart</h1>
+    
+    {# Display Django Messages (e.g., product added/updated/removed) #}
+    {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+    {% endif %}
+
+    {% if cart_items %}
+    <div class="row">
+        <div class="col-lg-8">
+            {% for item in cart_items %}
+            <div class="card mb-4 shadow-sm cart-item-card">
+                <div class="row g-0 align-items-center">
+                    <div class="col-md-3">
+                        {# Display the product image, using relational logic and a static fallback #}
+                        {% with image=item.product.images.first %}
+                            <img src="{% if image and image.image %}{{ image.image.url }}{% else %}{% static 'images/no-image.png' %}{% endif %}" 
+                                 class="img-fluid rounded-start cart-img" alt="{{ item.product.name }}">
+                        {% endwith %}
+                    </div>
+                    <div class="col-md-9">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between">
+                                <h5 class="card-title item-title fw-bold">{{ item.product.name }}</h5>
+                                
+                                {# Remove Button (Placeholder until you implement the remove_from_cart view) #}
+                                <a href="{% url 'remove_from_cart' item.product.id %}" class="btn btn-sm btn-outline-danger" title="Remove Item">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </div>
+
+                            <p class="card-text mb-1 text-muted small">{{ item.product.description|truncatechars:80 }}</p>
+                            
+                            <div class="d-flex align-items-center justify-content-start mt-3">
+                                <p class="mb-0 me-4">
+                                    Price: <span class="fw-bold item-price">₹{{ item.product.price|floatformat:2 }}</span>
+                                </p>
+                                <p class="mb-0 me-4">
+                                    Quantity: <span class="fw-bold">{{ item.quantity }}</span>
+                                </p>
+                                <p class="mb-0">
+                                    <span class="fw-bold item-subtotal">Subtotal: ₹{{ item.subtotal|floatformat:2 }}</span>
+                                </p>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        {# Cart Summary Sidebar #}
+        <div class="col-lg-4">
+            <div class="card shadow-sm p-4 cart-summary-card">
+                <h4 class="mb-3 item-title fw-bold">Order Summary</h4>
+                
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-muted">Total Items:</span>
+                    <span class="fw-bold">{{ cart_items|length }}</span>
+                </div>
+                
+                <hr>
+                
+                <div class="d-flex justify-content-between mb-4">
+                    <span class="fs-5 fw-bold total-text">Order Total:</span>
+                    <span class="fs-5 fw-bold item-subtotal">₹{{ total_price|floatformat:2 }}</span>
+                </div>
+                
+                <a href="#" class="btn btn-lg checkout-btn">Proceed to Checkout</a>
+            </div>
+        </div>
+    </div>
+
+    {% else %}
+    <div class="alert alert-info text-center py-4 shadow-sm" style="border-radius: 10px;">
+        <h3 class="text-info">Your cart is empty.</h3>
+        <p>It looks like you haven't added any books yet.</p>
+        <a href="{% url 'dashboard' %}" class="btn btn-primary" style="background-color: #7d5a3c; border-color: #7d5a3c;">Continue Shopping</a>
+    </div>
+    {% endif %}
+
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+<nav class="position-sticky pt-3 h-100" style="min-height: 1000px; min-width: 250px;margin-left: 0%; background-color: rgb(251, 249, 249);">
+    <ul class="nav flex-column">
+        
+        {# Dashboard Link #}
+        <li class="nav-item">
+            <a class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}" href="{% url 'dashboard' %}">
+                <i class="fas fa-chart-line me-2"></i>Dashboard
+            </a>
+        </li>
+        
+        {# Product List (Admin Management View) #}
+        <li class="nav-item">
+            <a class="nav-link {% if request.resolver_match.url_name == 'product_list' %}active{% endif %}" href="{% url 'product_list' %}">
+                <i class="fas fa-boxes me-2"></i>Product List
+            </a>
+        </li>
+        
+        {# Add Product (Creation/Editing) #}
+        <li class="nav-item">
+            <a class="nav-link {% if request.resolver_match.url_name == 'add_product' or request.resolver_match.url_name == 'edit_product' %}active{% endif %}" href="{% url 'add_product' %}">
+                <i class="fas fa-plus-square me-2"></i>Add Product
+            </a>
+        </li>
+
+        {# 🛒 CORRECTED CART LINK HERE 🛒 #}
+        <li class="nav-item">
+            <a class="nav-link {% if request.resolver_match.url_name == 'cart_detail' %}active{% endif %}" href="{% url 'cart_detail' %}">
+                <i class="fas fa-shopping-cart me-2"></i>Cart
+            </a>
+        </li>
+        
+        {# Users List #}
+        <li class="nav-item">
+            <a class="nav-link {% if request.resolver_match.url_name == 'users_list' %}active{% endif %}" href="{% url 'users_list' %}">
+                <i class="fas fa-users me-2"></i>Users
+            </a>
+        </li>
+        
+        {# Add User (Signup) #}
+        <li class="nav-item">
+            <a class="nav-link {% if request.resolver_match.url_name == 'signup' %}active{% endif %}" href="{% url 'signup' %}">
+                <i class="fas fa-user-plus me-2"></i>Add User
+            </a>
+        </li>
+    </ul>
+</nav>

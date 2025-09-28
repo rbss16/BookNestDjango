@@ -1,0 +1,125 @@
+{% extends 'website/base.html' %}
+{% load static %}  {# Loads the static tag library for placeholder images #}
+
+{% block title %}Dashboard | BOOKNEST{% endblock %}
+
+{% block extra_style %}
+<style>
+/* Book Nest Theme Colors (Inline CSS) */
+:root {
+    --color-bg: #fcf8f1;
+    --color-card-start: #fff8ef;
+    --color-card-end: #f1efed;
+    --color-text-primary: #5b4636;
+    --color-text-secondary: #6b584a;
+    --color-price: #7d5a3c;
+    --color-button: #d9b382;
+    --color-button-hover: #c19b6a;
+    --color-stats-bg: #f5e9d4;
+    --color-stats-text: #5b4636;
+    --color-primary-outline: #7d5a3c;
+}
+
+/* -------------------- STATS CARDS -------------------- */
+.stats-card {
+    border-radius: 20px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    background: var(--color-stats-bg);
+    color: var(--color-stats-text);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.stats-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+}
+
+.stats-card .card-footer {
+    background: rgba(0,0,0,0.03);
+    color: var(--color-stats-text);
+}
+
+/* The original PRODUCT CARDS CSS rules are now redundant 
+    since the product section is being removed, 
+    but we keep the root variables for consistency if other elements use them.
+*/
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+{% endblock %}
+
+{% block content %}
+<div> 
+    <h1 class="mt-4 mb-4">Dashboard</h1>
+    <hr>
+
+{# -------------------- STATS CARDS -------------------- #}
+<div class="row"> 
+    {# Total Products Card (Existing) #}
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card stats-card shadow-sm">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col-8">
+                        <div class="small text-uppercase">Total Products</div>
+                        <div class="h2 mb-0 fw-bold">{{ total_products }}</div>
+                    </div>
+                    <div class="col-4 text-end">
+                        <i class="fas fa-boxes fa-3x opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+            <a class="card-footer clearfix small z-1" href="{% url 'product_list' %}">
+                <span class="float-start">View Details</span>
+                <span class="float-end"><i class="fas fa-arrow-circle-right"></i></span>
+            </a>
+        </div>
+    </div>
+    
+    {# Total Users Card (Existing) #}
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card stats-card shadow-sm">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col-8">
+                        <div class="small text-uppercase">Total Users</div>
+                        <div class="h2 mb-0 fw-bold">{{ total_users }}</div>
+                    </div>
+                    <div class="col-4 text-end">
+                        <i class="fas fa-users fa-3x opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+            <a class="card-footer clearfix small z-1" href="{% url 'users_list' %}">
+                <span class="float-start">View Details</span>
+                <span class="float-end"><i class="fas fa-arrow-circle-right"></i></span>
+            </a>
+        </div>
+    </div>
+
+    {# View All Products Card (NEW) #}
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card stats-card shadow-sm">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col-8">
+                        <div class="small text-uppercase">Public View</div>
+                        <div class="h2 mb-0 fw-bold">Browse Books</div>
+                    </div>
+                    <div class="col-4 text-end">
+                        {# Using an open book icon for the "View All Products" action #}
+                        <i class="fas fa-book-open fa-3x opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+            <a class="card-footer clearfix small z-1" href="{% url 'productcards' %}">
+                <span class="float-start">View All Products</span>
+                <span class="float-end"><i class="fas fa-arrow-circle-right"></i></span>
+            </a>
+        </div>
+    </div>
+</div>
+
+
+            
+</div>
+{% endblock %}

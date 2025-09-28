@@ -1,0 +1,75 @@
+<nav class="navbar navbar-expand-lg" style="background-color: var(--color-primary) !important; height: 70px;">
+    <div class="container-fluid">
+        
+        {# BRAND #}
+        <a class="navbar-brand fw-bold" href="{% url 'home' %}" 
+            style="color: var(--color-light) !important; font-family: 'Times New Roman', Times, serif; font-size: 24px; letter-spacing: 2px;">
+            BOOKNEST
+        </a>
+        
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <div class="collapse navbar-collapse" id="navbarNav">
+            
+            
+            {# RIGHT-ALIGNED LINKS (Dashboard, Cart, Auth) #}
+            {# FIX: Replaced fixed margin-left with ms-auto for responsive right alignment #}
+            <ul class="navbar-nav align-items-center ms-auto">
+
+                {# NEW: DASHBOARD LINK (Only for authenticated users) #}
+                {% if user.is_authenticated %}
+                <li class="nav-item me-3">
+                    <a class="nav-link fw-bold" href="{% url 'dashboard' %}" style="color: var(--color-accent) !important;">
+                        <i class="fas fa-chart-line me-1"></i> Dashboard
+                    </a>
+                </li>
+                {% endif %}
+                
+                {# 🛒 CART LINK #}
+                <li class="nav-item me-3">
+                    <a class="nav-link position-relative" href="{% url 'cart_detail' %}" style="color: var(--color-light) !important;">
+                        <i class="fas fa-shopping-cart fa-lg"></i>
+                        
+                        {# Display Cart Count (Requires 'cart' in session, handles case where cart might be empty/null) #}
+                        {% with cart_count=request.session.cart|length %}
+                            {% if cart_count > 0 %}
+                                <span class="badge bg-danger rounded-pill position-absolute top-0 start-100 translate-middle">
+                                    {{ cart_count }}
+                                </span>
+                            {% endif %}
+                        {% endwith %}
+                    </a>
+                </li>
+
+                {# AUTHENTICATION LINKS #}
+                {% if user.is_authenticated %}
+                
+                <li class="nav-item me-2">
+                    <span class="nav-link" style="color: var(--color-accent) !important;">
+                        <i class="fas fa-user me-1"></i> Hello, {{ user.username }}
+                    </span>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link btn btn-outline-light" href="{% url 'logout' %}">Logout</a>
+                </li>
+                
+                {% else %}
+                
+                <li class="nav-item me-2">
+                    <a class="nav-link btn btn-outline-light" href="{% url 'login' %}">Login</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link btn" href="{% url 'signup' %}" 
+                        style="background-color: var(--color-accent) !important; color: var(--color-primary) !important; border: 1px solid var(--color-accent) !important;">
+                        Sign Up
+                    </a>
+                </li>
+                
+                {% endif %}
+                
+            </ul>
+        </div>
+    </div>
+</nav>

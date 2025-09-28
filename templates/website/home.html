@@ -1,0 +1,48 @@
+{% extends 'website/base.html' %}
+{% load static %}
+
+
+
+{% block title %}Welcome to BOOKNEST{% endblock %}
+
+
+
+
+{% block content %}
+<div class="container mt-4"> 
+    {# Assuming you have a standard message block #}
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="row justify-content-center pt-5" style="width: 1500px">
+        <div class="col-md-10 col-lg-8"> 
+            <div class="p-5 mb-4 jumbotron-card text-center shadow">
+                <div class="container-fluid py-5">
+                    <h1 class="display-4 fw-bold">Welcome to BOOKNEST</h1>
+                    <p class="fs-5 mx-auto mt-4" style="max-width: 600px;"> 
+                        Your central hub for book inventory and user management.
+                    </p>
+                    
+                    {% if not user.is_authenticated %}
+                    <div class="mt-5">
+                        <a class="btn btn-success btn-lg me-3" href="{% url 'signup' %}" role="button">Sign Up</a>
+                        <a class="btn btn-outline-primary btn-lg" href="{% url 'login' %}" role="button">Login</a>
+                    </div>
+                    {% else %}
+                    <p class="lead mt-4">
+                        You are logged in.
+                    </p>
+                    <a class="btn btn-primary btn-lg mt-3" href="{% url 'dashboard' %}" role="button">Go to Dashboard</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>  
+{% endblock %}
